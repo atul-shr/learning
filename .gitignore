@@ -1,0 +1,11 @@
+venv/
+.idea/
+.vscode/
+legacy/
+__pycache__/
+*.pyc
+run_pyspark.sh
+docker_setup.sh
+start.sh
+install_java17.sh
+README_DOCKER.md
