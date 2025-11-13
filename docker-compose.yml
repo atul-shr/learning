@@ -75,6 +75,7 @@ services:
       - ./data:/workspace/data
     ports:
       - "8888:8888"  # Jupyter
+      - "8889:8889"  # Jupyter Lab
       - "4040:4040"  # Spark UI
       - "7077:7077"  # Spark Master
       - "8080:8080"  # Spark Worker UI
@@ -100,7 +101,7 @@ services:
         condition: service_healthy
     stdin_open: true
     tty: true
-    command: code-server --bind-addr 0.0.0.0:8443 /workspace
+    command: /usr/local/bin/start.sh
 
 networks:
   spark_network:

@@ -28,6 +28,7 @@ RUN pip install --no-cache-dir \
     pymysql \
     sqlalchemy \
     jupyter \
+    jupyterlab \
     notebook \
     pyspark-stubs
 
@@ -59,6 +60,9 @@ RUN mkdir -p /workspace/code /workspace/data
 
 # Expose Jupyter port
 EXPOSE 8888
+
+# Expose Jupyter Lab port
+EXPOSE 8889
 
 # Expose Spark UI port
 EXPOSE 4040
