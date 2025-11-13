@@ -49,14 +49,14 @@ A complete, production-ready Docker-based development environment for PySpark da
 
 ## 🌐 Access Points
 
-| Service | URL | Credentials | Purpose |
-|---------|-----|-------------|---------|
-| **Jupyter Lab** | http://localhost:8889 | None (no auth) | Interactive PySpark + SQL |
-| **VS Code (code-server)** | http://localhost:8443 | Password: `spark123` | Code editing + SQL extensions |
+| Service | URL | Authentication | Purpose |
+|---------|-----|-----------------|---------|
+| **Jupyter Lab** | http://localhost:8889 | None (dev mode) | Interactive PySpark + SQL |
+| **VS Code (code-server)** | http://localhost:8443 | See `docker-compose.yml` | Code editing + SQL extensions |
 | **Spark UI** | http://localhost:4040 | None | Job monitoring & logs |
-| **pgAdmin** | http://localhost:5050 | admin@example.com / admin | PostgreSQL GUI |
-| **PostgreSQL** | localhost:5432 | spark_user / spark_password | Direct DB connection |
-| **MySQL** | localhost:3306 | spark_user / spark_password | Alternative DB |
+| **pgAdmin** | http://localhost:5050 | See `docker-compose.yml` | PostgreSQL GUI |
+| **PostgreSQL** | localhost:5432 | See `docker-compose.yml` | Direct DB connection |
+| **MySQL** | localhost:3306 | See `docker-compose.yml` | Alternative DB |
 
 ## 🚀 Quick Start
 
@@ -84,7 +84,7 @@ docker-compose ps
 Navigate to **http://localhost:8889** in your browser and create a new Python 3 notebook.
 
 ### Step 4: Run Your First PySpark Query
-Paste this in a Jupyter cell and run:
+Paste this in a Jupyter cell and run (update credentials from `docker-compose.yml` if changed):
 
 ```python
 from pyspark.sql import SparkSession
@@ -97,6 +97,7 @@ spark = SparkSession.builder \
     .getOrCreate()
 
 # Read from PostgreSQL
+# Update host, database, user, password as needed from docker-compose.yml
 df = spark.read.format("jdbc") \
     .option("url", "jdbc:postgresql://postgres:5432/spark_db") \
     .option("dbtable", "employees") \
